@@ -248,6 +248,7 @@
     <label for="businessName">Business Name</label>
     <input
       id="businessName"
+      maxlength="120"
       type="text"
       placeholder="Ex: Smith Family Dental"
       value=""
@@ -257,6 +258,7 @@
     <label for="email">Email Address</label>
     <input
       id="email"
+      maxlength="254"
       type="email"
       placeholder="Ex: name@business.com"
       value=""
@@ -266,6 +268,7 @@
     <label for="city">City</label>
     <input
       id="city"
+      maxlength="100"
       type="text"
       placeholder="Ex: Salt Lake City"
       value=""
@@ -288,6 +291,7 @@
     <label for="topic">What would you like to promote?</label>
     <input
       id="topic"
+      maxlength="300"
       type="text"
       placeholder="Ex: Spring special, new service, customer testimonial, local event, business tip"
       value=""
@@ -297,6 +301,7 @@
     <label for="details">Extra Details or Offer</label>
     <textarea
       id="details"
+      maxlength="1500"
       placeholder="Ex: 20% off this month, family-owned, serving Salt Lake City, free estimates, now accepting new clients"
     ></textarea>
 
@@ -396,64 +401,12 @@
         return;
       }
 
-      const prompt = `You are a social media marketing assistant for local businesses.
-
-Business Name: ${businessName}
-City: ${city}
-Platform: ${platform}
-Promotion Topic: ${topic}
-Extra Details: ${details || "None provided"}
-
-Create social media content for this business.
-
-Return:
-1. One primary social media post tailored for ${platform}
-2. One alternate version with a slightly different angle
-3. A short caption variation if appropriate
-4. 8 relevant hashtags
-5. A short call to action
-
-Requirements:
-- Write for a local business audience
-- Keep the tone clear, engaging, and professional
-- Make the content practical and ready to post
-- Tailor the wording to ${platform}
-- If the platform is LinkedIn, make it more professional
-- If the platform is Instagram or Facebook, make it more conversational
-- If the platform is Google Business Profile, make it concise and local
-- If the platform is X, keep it punchy and shorter
-- If the platform is All Platforms, create a flexible version that can be adapted
-
-Formatting:
-- Do NOT use markdown symbols like ** or *
-- Use these exact section headings:
-Primary Post:
-Alternate Post:
-Caption Variation:
-Hashtags:
-Call to Action:
-- Use clean spacing
-- Use dashes (-) for the hashtags line if needed
-
-Do not mention AI. Do not mention that this was generated.`;
-
       results.style.display = "block";
       results.textContent = "Generating your social media content...";
       copyBtn.style.display = "none";
       bookingCTA.style.display = "none";
       generateBtn.disabled = true;
       generateBtn.textContent = "Generating...";
-
-      console.log("Sending payload:", {
-        prompt,
-        businessName,
-        email,
-        city,
-        platform,
-        topic,
-        details,
-        source: "direct_results_social_media_toolkit"
-      });
 
       try {
         const response = await fetch("/api/generate", {
@@ -462,7 +415,6 @@ Do not mention AI. Do not mention that this was generated.`;
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            prompt,
             businessName,
             email,
             city,

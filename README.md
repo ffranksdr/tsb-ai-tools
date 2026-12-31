@@ -44,6 +44,23 @@ Hosting
 
 ---
 
+## Configuration
+
+Set these as Vercel environment variables. Never put their values in this repository.
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `OPENAI_API_KEY` | Yes | OpenAI access |
+| `GHL_TOOLKIT_WEBHOOK_URL` | Yes, for leads | HighLevel inbound webhook. Without it, content is still created but no lead reaches HighLevel. |
+| `TOOLKIT_OPENAI_MODEL` | No | Replaces the default model, `gpt-6-luna`. The model must support reasoning effort `none` and structured outputs. |
+| `TOOLKIT_ENABLED` | No | Set to `false` to pause AI generation |
+
+Changes to these settings take effect on the next deployment.
+
+Run the tests (no live calls, no cost): `node --test tests/*.test.mjs`
+
+---
+
 ## Repository Structure
 
 /api  
